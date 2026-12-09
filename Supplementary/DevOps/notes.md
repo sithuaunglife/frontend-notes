@@ -28,6 +28,41 @@
 - VPC (Virtual Private Cloud): A logically isolated virtual network in the cloud that allows servers to communicate with each other securely. Think of it as a virtual container or private network that wraps all those servers inside.
 - Layer refers to the logical separation of application responsibilities within the code.
 - Tier refers to the physical or deployment separation of application components across machines, servers, or environments.
+- N-tier refers to an architecture that has multiple tiers and is also called Multi-tier Architecture.
+- N represents any number of tiers.
+- A service can run on one server or across multiple servers.
+- In Software Architecture, MVC is a design pattern that separates application responsibilities into three components: Model, View, and Controller. It can be used inside a monolithic application.
+- In System Architecture, 3-tier architecture separates an application into three tiers: Presentation Tier, Application / Business Logic Tier, and Data Tier. MVC is a design pattern that can be used to organize these tiers.
+- System Architecture focuses on the overall structure of a system, including servers, networks, databases, infrastructure, and how components communicate.
+- Software Architecture focuses on the internal structure of software applications, including how components are organized and interact.
+- We need more tiers if we want to separate the system for scaling.
+- We need more layers if we want to organize our code and separate responsibilities.
+- Docker Engine uses images to create and run containers for an MVC application, MySQL, and S3-compatible storage.
+- Kubernetes (K8s) uses a Control Plane to manage and orchestrate containers across multiple machines instead of managing containers directly with Docker Engine.
+- Docker → Builds images and runs containers. Commonly used for local development and deployment.
+- Kubernetes (K8s) → Orchestrates containers across multiple machines. Commonly used for production environments, including cloud infrastructure.
+- Kind (Kubernetes IN Docker) is a tool for creating and running local Kubernetes clusters using Docker containers. It is commonly used for local Kubernetes development and testing.
+- Microservices run independently but can communicate with each other through APIs or messaging when needed.
+- gRPC (Google Remote Procedure Call) is a communication framework that allows services to communicate with each other over a network.
+- You need to understand basic networking to understand production environments and Kubernetes because they involve networking concepts such as VPC, IP addresses, subnets, and routing.
+- In real-world networking, the TCP/IP 4-layer model is commonly used to understand how devices communicate over networks.
+- Network transmission can use wired or wireless connections. Wired connections use physical cables, such as Ethernet cables, to transmit data. Wired connections generally provide faster and more stable speeds with lower latency than wireless connections.
+- IPv4 addresses consist of 4 segments (octets) separated by dots. Each segment has a value ranging from 0 to 255.
+- IPv6 addresses consist of 8 groups (hextets) separated by colons.
+- Private IP addresses are used within private networks and are not directly accessible from the public internet.
+- Public IP addresses are globally routable and can be used to communicate over the internet.
+- Public IP addresses are usually assigned by an ISP or cloud provider.
+- When you rent a cloud server or VPS, the provider may assign a public IP address so people can access your server over the internet.
+- Private IPv4 addresses are divided into three reserved ranges, historically associated with Class A, Class B, and Class C. Class A: 10.0.0.0/8, Class B: 172.16.0.0/12, Class C: 192.168.0.0/16.
+- When using a personal PC on a home or office network, it usually receives a private IP address from the router.
+- The router uses NAT (Network Address Translation) to allow devices with private IP addresses to communicate with the internet through its public IP address.
+- When you buy or rent a server from a provider, they can assign a dedicated public IP address to your server. Other customers cannot use the same IP as their own dedicated public IP while it is assigned to your server. You can use that public IP to route internet traffic to your server.
+- When using Docker and Kubernetes on my own local machine, they usually use private IP addresses to communicate with each other.
+- On my local machine, I can still separate services using private IP addresses. However, I don't automatically get a dedicated public IP address for each service to make them reachable from the internet.
+- When running services on my local machine, I need to configure port forwarding, a reverse proxy, or another method to expose them to the internet.
+- You can use Supervisor or PM2 to keep your server running even after closing the terminal or browser, as long as your computer is still running. You can also configure them to automatically start your server when you boot up your computer.
+- Serverless architectures often use services such as AWS Lambda or similar platforms to run backend functions without managing servers. AWS Lambda requires code to follow its supported runtimes and handler requirements. DigitalOcean App Platform allows me to deploy standard applications or containers without writing code specifically for App Platform. DigitalOcean also provides a separate serverless Functions service. Cloudflare provides Cloudflare Workers, a serverless platform that allows me to run backend code without managing servers.
+- Serverless architecture looks similar to N-tier architecture, but uses managed cloud services to run application logic without managing servers.
 
 ## Syntax
 **Heading 1**
