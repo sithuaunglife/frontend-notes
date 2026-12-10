@@ -6,6 +6,10 @@
 - Vertical scaling (Scale Up ⬆, more CPU / RAM) increase power, 1 strong machine, Limited growth, single Point of Failure, simple architecture and risky if crash.
 - Horizontal scaling (Scale Out ➡, Server A | Server B | Server C) increase instances, many machines, scalable, fault tolerant (if designed correctly), needs load balancer and safer.
 - Horizontal scaling reduces workload by sharing traffic across multiple servers.
+- Load Balancing: Acts as a traffic coordinator, distributing incoming network traffic across multiple servers to prevent one server from handling all the requests. The system that performs this task is called a Load Balancer.
+- Load Balancer has a health check system. If a server becomes unhealthy, it stops sending traffic to that server and forwards incoming requests to healthy servers instead.
+- Round Robin: A load-balancing method that distributes incoming requests across multiple healthy servers in a rotating order.
+- Weighted Round Robin: A load-balancing method that distributes incoming requests across multiple servers based on their assigned weights. Servers with higher weights receive more requests.
 - VPC (Virtual Private Cloud) is your private network in the cloud.
 - A VPC is a private network that isolates resources from the public internet and allows them to communicate securely with each other.
 - VPC provides network isolation, while horizontal scaling handles increased traffic. They are not directly related.

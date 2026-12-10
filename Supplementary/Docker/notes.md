@@ -11,6 +11,7 @@
 - Package manager, Node.js, and Docker version mismatches can cause dependency conflicts and deployment build failures due to different environment behaviors.
 - Our source code are stored inside docker environment, usually inside nginx container at: `/var/www/html`. So even if the frontend code exists on local machine, the app actually runs inside docker container environment. That is why dependencies sometimes need to install inside container instead of local machine.
 - When running Next.js in Docker (especially on WSL2/Docker Desktop), newly created routes may return 404 because filesystem events from mounted volumes are not reliably propagated to Watchpack. Even restarting containers may not resolve the issue. Setting ```WATCHPACK_POLLING=true``` at `docker-compose.yml` `environment` forces Watchpack to poll the filesystem, ensuring new routes are detected and preventing unexpected 404 errors.
+- Building and Publishing a Custom Docker Image: You can build your own Docker image using a Dockerfile. After building the image, tag it with the appropriate image name and version. Log in to a container registry, such as GitHub Container Registry (GHCR). Push the tagged image to the registry. You can then pull and use that image on other machines or deployment platforms.
 
 ## Syntax
 **Heading**

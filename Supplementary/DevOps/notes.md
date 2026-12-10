@@ -63,6 +63,34 @@
 - You can use Supervisor or PM2 to keep your server running even after closing the terminal or browser, as long as your computer is still running. You can also configure them to automatically start your server when you boot up your computer.
 - Serverless architectures often use services such as AWS Lambda or similar platforms to run backend functions without managing servers. AWS Lambda requires code to follow its supported runtimes and handler requirements. DigitalOcean App Platform allows me to deploy standard applications or containers without writing code specifically for App Platform. DigitalOcean also provides a separate serverless Functions service. Cloudflare provides Cloudflare Workers, a serverless platform that allows me to run backend code without managing servers.
 - Serverless architecture looks similar to N-tier architecture, but uses managed cloud services to run application logic without managing servers.
+- Subnetting is represented using / followed by a prefix length. For example: `1.0.0.0/24`.
+- An IPv4 address has 4 octets (1.0.0.0), and each octet contains 8 bits, making a total of 32 bits.
+- Subnetting is used to divide networks into smaller networks and determine which IP addresses belong to the same network.
+- In Subnetting, `8/8/8/8` represents the 4 octets of an IPv4 address. When multiple octets are combined, it becomes `/16`, `/24`, and `/32`. `/16` means the first two octets must be the same. `/24` means the first three octets must be the same. `/32` means all four octets must be the same. For Example: `1.0.0.1/24` and `1.0.0.2/24` belong to the same network because the first three octets are the same. `1.0.1.0/16` and `1.0.2.0/16` belong to the same network because the first two octets are the same. `1.0.0.1/24` and `1.0.1.0/24` belong to different networks because the first three octets are not the same. `1.0.0.0/16` and `1.1.0.0/16` belong to different networks because the first two octets are not the same.
+- If two devices use the exact same IP address, it creates an IP address conflict, not a different network.
+- A VPC (Virtual Private Cloud) can contain both public and private subnets.
+- Public Subnet: Uses an Internet Gateway directly to communicate with the internet.
+- Private Subnet: Cannot access the Internet Gateway directly. It usually uses a NAT Gateway located in a public subnet to access the internet.
+- The Internet Gateway (IGW) is the component that connects your VPC to the internet.
+- Firewall: Filters network traffic based on rules to allow or block incoming and outgoing connections.
+- DNS (Domain Name System) is the phone book of the internet. Humans remember domain names (`api.mycompany.com`), but computers communicate using numerical IP addresses (`142.250.190.46`). DNS translates human-friendly domain names into IP addresses so devices can locate servers.
+- DNS Record Types:
+ - A (Address): Maps a domain name to an IPv4 address.
+ - Example: api.example.com → 54.210.88.99
+ - CNAME (Canonical Name): Creates an alias that points to another domain name.
+ - Example: www.example.com → example.com
+ - ALIAS / ANAME: Allows CNAME-like routing at the root domain (@).
+ - Example: example.com → my-alb-123.us-east-1.elb.amazonaws.com
+ - MX (Mail Exchange): Directs emails to the destination mail server.
+ - Example: example.com → 10 mail.google.com
+ - TXT (Text): Stores text information such as SPF, DKIM, and domain verification records.
+ - Example: "v=spf1 include:_spf.google.com ~all"
+ - PTR (Pointer): Maps an IP address back to a hostname (Reverse DNS).
+ - Example: 54.210.88.99 → ec2-54-210-88-99.compute.amazonaws.com
+ - NS (Name Server): Specifies the authoritative nameservers responsible for a DNS zone.
+ - Example: example.com → ns-1.awsdns.com
+- The Evolution to Container Orchestration: The Manual Era (Zip, FTP & cPanel) => The Version Control Era (Git & Remote Repositories) => The Automation Era (CI/CD Pipelines) => The Container Era (Docker) => The Orchestration Era (Kubernetes)
+- In the future, CI/CD processes may increasingly be handled by AI. AI agents could review code, generate tests, detect pipeline failures, troubleshoot issues, and assist with deployment.
 
 ## Syntax
 **Heading 1**
