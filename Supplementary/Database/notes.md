@@ -160,4 +160,9 @@
 - Oracle Database — A commercial enterprise database. If I were buying a database for production, I would choose Oracle Database.
 - MySQL — An open-source relational database owned by Oracle Corporation. It remains widely used, but there are concerns in the open-source community about Oracle's stewardship and the future direction of the project. PostgreSQL may be a better default choice for my own new projects.
 - SQLite — A lightweight, embedded relational database. It is commonly used for mobile apps, desktop applications, testing, and small-to-medium workloads. It is not inherently limited to "small storage," but it is generally not the first choice for enterprise-level or large-scale production applications.
+- DynamoDB: A fully managed, serverless NoSQL database service developed by AWS that provides fast, predictable performance with automatic scaling.
 - Prisma and Drizzle are ORMs/database tools that make working with databases easier. They let you work with database data using programming-language code instead of writing raw SQL for everything. They also provide features such as type safety, queries, and schema management.
+- pgAdmin: An open-source database administration tool for PostgreSQL.
+- phpMyAdmin: An open-source database administration tool for MySQL and MariaDB.
+- MySQL Workbench: An official graphical database design and administration tool developed by Oracle for MySQL.
+- TablePro: A free, open-source database management client that supports multiple SQL and NoSQL databases, including PostgreSQL, MySQL, SQLite, MongoDB, and Redis.

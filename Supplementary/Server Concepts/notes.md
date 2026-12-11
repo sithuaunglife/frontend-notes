@@ -51,6 +51,8 @@
 - 301 Redirect Debugging. If a 301 Moved Permanently redirect occurs, open DevTools → Network first, then enter the URL and load the page. → If you enter the URL first and then open DevTools or reload the page, the redirect may not appear clearly because the browser can serve the response from its cache. → Look for 301 Moved Permanently (from disk cache) to identify a cached redirect. → Use Disable cache in the Network tab and reload to test the request again.
 - For Chrome on Android, test the link in Incognito first. If Incognito works but normal Chrome doesn't, clearing cached images and files can fix the issue.
 - Cloudflare Workers = a serverless platform for running backend code without managing servers.
+- SSH (Secure Shell) supports SSH key authentication. It allows you to securely connect to a remote server without entering your account password every time.
+- When connecting to a remote server through VS Code Remote SSH, VS Code uses the local SSH configuration and authentication system. I don't need to manually run chmod if my SSH key already has the correct permissions.
 
 ## Syntax
 **Parts of the link**

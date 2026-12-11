@@ -91,6 +91,21 @@
  - Example: example.com → ns-1.awsdns.com
 - The Evolution to Container Orchestration: The Manual Era (Zip, FTP & cPanel) => The Version Control Era (Git & Remote Repositories) => The Automation Era (CI/CD Pipelines) => The Container Era (Docker) => The Orchestration Era (Kubernetes)
 - In the future, CI/CD processes may increasingly be handled by AI. AI agents could review code, generate tests, detect pipeline failures, troubleshoot issues, and assist with deployment.
+- Infrastructure complexity:
+ - 1. Vercel / Railway
+ - Easiest
+ - Platform-as-a-Service (PaaS)
+ - The platform handles most server provisioning, deployment, and infrastructure management.
+ - 2. AWS Lightsail / DigitalOcean
+ - Virtual Private Server (VPS)
+ - You manage the operating system, runtime, deployment, web server, and security.
+ - 3. AWS EC2 / Cloud Infrastructure
+ - Infrastructure-as-a-Service (IaaS)
+ - More control over compute, networking, storage, security, and infrastructure configuration.
+ - 4. Kubernetes
+ - Advanced
+ - Container orchestration
+ - Manage containerized applications across clusters of machines, including scaling, scheduling, service discovery, and recovery.
 
 ## Syntax
 **Heading 1**
@@ -139,5 +154,5 @@
 - Description
 
 ## Tools
-- An AWS account is required to use Amazon EKS (Elastic Kubernetes Service), as EKS is AWS's managed Kubernetes service.
+- Notes
 
