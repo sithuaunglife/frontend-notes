@@ -36,36 +36,111 @@
 - AWS Secrets Manager: A managed service for securely storing, retrieving, rotating, and managing sensitive information such as database credentials, API keys, and application secrets.
 - AWS CodeBuild: A managed build service used in the CI process to compile source code, run tests, and produce build artifacts. It is conceptually similar to GitHub Actions.
 - AWS CodeDeploy: A deployment service used in the CD process to automate application deployments to supported compute environments.
+- Amazon CloudWatch: A monitoring service that collects and tracks metrics, logs, and events from AWS resources and applications. It helps monitor application performance, detect errors, set alarms, and troubleshoot issues.
+- IaC (Infrastructure as Code) is the practice of managing and provisioning infrastructure using configuration files or code instead of manually setting everything up through a graphical interface.
+- Terraform: An Infrastructure as Code (IaC) tool developed by HashiCorp that allows me to define, provision, and manage infrastructure across multiple cloud providers using HCL (HashiCorp Configuration Language). It offers a free CLI, supports local state management, and uses the Business Source License (BSL) rather than an open-source license.
+- AWS CloudFormation: An Infrastructure as Code (IaC) service that allows me to define, provision, and manage AWS resources using YAML or JSON templates. It serves a similar purpose to Terraform but focuses on AWS infrastructure.
+- AWS CDK (Cloud Development Kit): An Infrastructure as Code (IaC) framework that allows me to define AWS infrastructure using modern programming languages such as TypeScript and Python. It serves as a code-based alternative to writing CloudFormation templates manually. It does not natively support third-party cloud providers such as Azure or DigitalOcean.
+- Pulumi: An open-source Infrastructure as Code (IaC) platform that allows me to define, provision, and manage infrastructure using programming languages such as TypeScript, Python, Go, and C#. It supports multiple cloud providers, including AWS, Azure, Google Cloud, and DigitalOcean.
+- AWS CLI (Command Line Interface): A command-line tool that allows me to interact with, manage, and automate AWS services directly from the terminal without using the AWS Management Console.
+- AWS Region: Copy your AWS account's home region (e.g. us-east-1) from the AWS Console URL in your browser and paste it into the AWS CLI configuration.
+- Default Output Format: Choose how AWS CLI displays command results. Available formats include `json` (structured data), `yaml` (human-readable data), `table` (formatted tables), and `text` (tab-separated text). I use `json` as the default format because it is versatile and easy to process programmatically.
+- EC2 Setup: Create a VPC, Internet Gateway, subnet, and route table to configure network connectivity for an EC2 instance.
+- Delete EC2 Instance: I can terminate an EC2 instance when I no longer need it. Terminating an instance permanently deletes it, although attached resources such as EBS volumes may remain depending on their settings.
+- S3 Bucket Deletion: An S3 bucket must be empty before it can be deleted. If it contains objects, they must be deleted first.
+- Region Mismatch: An incorrect AWS region configuration in Pulumi can cause deployment errors.
 
 ## Syntax
-**Heading 1**
-```js 
- <!-- code here -->
+**Create CloudFormation JSON Template**
+```json
+{
+  "Resources": {
+    "MyBucket": {
+      "Type": "AWS::S3::Bucket"
+    }
+  }
+}
 ```
-- Description
+- Create a `sample-minimal.json` file containing the AWS infrastructure configuration. This example defines an Amazon S3 bucket that CloudFormation will create when deploying the stack.
+- Write the JSON template file and use it with the AWS CloudFormation deploy command to create an S3 bucket on AWS.
 
 
-**Heading 2**
-```js 
- <!-- code here -->
+**AWS CDK Minimal Stack**
+```ts
+import * as cdk from 'aws-cdk-lib';
+import * as s3 from 'aws-cdk-lib/aws-s3';
+
+export class MinimalStack extends cdk.Stack {
+  constructor(scope: cdk.App, id: string, props?: cdk.StackProps) {
+    super(scope, id, props);
+
+    // Minimal L2 Construct: creates a fully managed S3 bucket
+    new s3.Bucket(this, 'MyFirstBucket');
+  }
+}
 ```
-- Description
+- Creates a `lib/minimal-stack.ts` file containing the TypeScript code that defines the AWS infrastructure resources for the CDK stack.
+- Defines a minimal AWS CDK stack using TypeScript. It uses the S3 L2 Construct (`s3.Bucket`) to define an Amazon S3 bucket, which AWS CDK synthesizes into a CloudFormation template for deployment.
+
+
+**Pulumi Minimal Stack**
+```ts
+import * as aws from "@pulumi/aws";
+
+// 1-line declaration of an Amazon S3 Bucket
+const bucket = new aws.s3.BucketV2("my-first-bucket");
+
+// Export the bucket identifier as a stack output
+export const bucketId = bucket.id;
+```
+- Defines an AWS S3 bucket using Pulumi TypeScript and exports its ID as a stack output.
 
 ## Terminal Commands
-### Terminal tool name 1
+### AWS CLI
 
-**Heading 1**
+- ```irm https://awscli.amazonaws.com/v2/install.ps1 | iex``` Downloads and installs AWS CLI on Windows through PowerShell.
+- ```aws configure``` Log in to your AWS account and configure your access credentials, default region, and output format.
+- `rm -f ~/.aws/credentials ~/.aws/config`: Remove the saved AWS credentials and configuration files to log out of your AWS CLI account. This also removes your saved default region and output format.
+- `aws configure list`: Check your configured AWS credentials, default region, and output format.
+- `aws sts get-caller-identity`: Check which AWS account and IAM identity you're currently logged in as.
+- `aws configure --profile <name>`: Create and configure a named AWS CLI profile with its own credentials, default region, and output format. This allows me to manage multiple AWS accounts or configurations on the same machine.
+- `aws configure list-profiles`: List all configured AWS CLI profiles on my machine.
+- `aws s3 ls`: List all S3 buckets in my AWS account that my configured credentials have permission to access.
+- `aws s3 mb s3://<bucket-name> --region <region-name>`: Create a new S3 bucket in the specified AWS region. I can also omit `--region` to use my default AWS CLI region. `mb` stands for make bucket.
+- `npx cdk init app --language typescript` Initializes a new AWS CDK application using TypeScript and generates the starter project structure.
+- `npx cdk bootstrap` Bootstrap your AWS environment (one-time per account/region).
+- `npx cdk synth`: Previews and inspects the infrastructure configuration before deployment.
+- `npx cdk deploy`: Deploys the CDK stack to AWS.
+- `npx cdk destroy`: Deletes the deployed CDK stack and its resources.
+- `pulumi new aws-typescript --yes` Initializes a new Pulumi AWS project using TypeScript with default settings.
+- `pulumi preview` Previews and inspects the infrastructure configuration before deployment.
+- `pulumi up --yes` Deploys the Pulumi stack to AWS without prompting for confirmation.
+
+**AWS EC2 Launch**
 ```bash
- <!-- code here -->
+aws ec2 run-instances \
+  --image-id ami-0be7d1b5b9749d43a \
+  --instance-type t4g.small \
+  --key-name my-ec2-key \
+  --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=my-quick-server}]' \
+  --query "Instances[0].[InstanceId, PublicIpAddress]" \
+  --output table
 ```
-- Description
+- Launch a new EC2 instance using the specified AMI, instance type, and key pair. Assign a Name tag to the instance and display its Instance ID and Public IP address in a table format.
+- The `--key-name` option is optional. If I launch an instance without a key pair, I need another access method, such as AWS Systems Manager Session Manager, to connect to it.
+- `--image-id`: Specifies the Amazon Machine Image (AMI), which contains the operating system and other software configuration for the EC2 instance. I can find the AMI ID by going to the EC2 page → AMI Catalog and selecting my preferred operating system.
+- `--instance-type`: Specifies the EC2 instance size and resources. I can choose an available instance type from the EC2 page when launching an instance.
+- `Value=my-quick-server`: Specifies the value of the EC2 instance's Name tag, which helps me identify the instance in the AWS Console.
 
 
-**Heading 2**
+**Deploy Minimal CloudFormation Stack to AWS**
 ```bash
- <!-- code here -->
+aws cloudformation deploy \
+  --template-file sample-minimal.yaml \
+  --stack-name my-first-cfn-stack
 ```
-- Description
+- Deploys a minimal AWS CloudFormation stack using the specified YAML template. CloudFormation reads the template and creates or updates the AWS resources defined in it.
+- You can check the deployment status and created resources in the AWS Management Console under CloudFormation → Stacks.
 
 
 ### Terminal tool name 2
