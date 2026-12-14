@@ -106,6 +106,7 @@
  - Advanced
  - Container orchestration
  - Manage containerized applications across clusters of machines, including scaling, scheduling, service discovery, and recovery.
+- Cloud-Based Development: Some companies use cloud development environments instead of local machines to provide shared, consistent development environments for their teams.
 
 ## Syntax
 **Heading 1**

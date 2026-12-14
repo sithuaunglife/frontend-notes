@@ -41,7 +41,6 @@
 - Terraform: An Infrastructure as Code (IaC) tool developed by HashiCorp that allows me to define, provision, and manage infrastructure across multiple cloud providers using HCL (HashiCorp Configuration Language). It offers a free CLI, supports local state management, and uses the Business Source License (BSL) rather than an open-source license.
 - AWS CloudFormation: An Infrastructure as Code (IaC) service that allows me to define, provision, and manage AWS resources using YAML or JSON templates. It serves a similar purpose to Terraform but focuses on AWS infrastructure.
 - AWS CDK (Cloud Development Kit): An Infrastructure as Code (IaC) framework that allows me to define AWS infrastructure using modern programming languages such as TypeScript and Python. It serves as a code-based alternative to writing CloudFormation templates manually. It does not natively support third-party cloud providers such as Azure or DigitalOcean.
-- Pulumi: An open-source Infrastructure as Code (IaC) platform that allows me to define, provision, and manage infrastructure using programming languages such as TypeScript, Python, Go, and C#. It supports multiple cloud providers, including AWS, Azure, Google Cloud, and DigitalOcean.
 - AWS CLI (Command Line Interface): A command-line tool that allows me to interact with, manage, and automate AWS services directly from the terminal without using the AWS Management Console.
 - AWS Region: Copy your AWS account's home region (e.g. us-east-1) from the AWS Console URL in your browser and paste it into the AWS CLI configuration.
 - Default Output Format: Choose how AWS CLI displays command results. Available formats include `json` (structured data), `yaml` (human-readable data), `table` (formatted tables), and `text` (tab-separated text). I use `json` as the default format because it is versatile and easy to process programmatically.
@@ -82,19 +81,6 @@ export class MinimalStack extends cdk.Stack {
 - Creates a `lib/minimal-stack.ts` file containing the TypeScript code that defines the AWS infrastructure resources for the CDK stack.
 - Defines a minimal AWS CDK stack using TypeScript. It uses the S3 L2 Construct (`s3.Bucket`) to define an Amazon S3 bucket, which AWS CDK synthesizes into a CloudFormation template for deployment.
 
-
-**Pulumi Minimal Stack**
-```ts
-import * as aws from "@pulumi/aws";
-
-// 1-line declaration of an Amazon S3 Bucket
-const bucket = new aws.s3.BucketV2("my-first-bucket");
-
-// Export the bucket identifier as a stack output
-export const bucketId = bucket.id;
-```
-- Defines an AWS S3 bucket using Pulumi TypeScript and exports its ID as a stack output.
-
 ## Terminal Commands
 ### AWS CLI
 
@@ -112,9 +98,6 @@ export const bucketId = bucket.id;
 - `npx cdk synth`: Previews and inspects the infrastructure configuration before deployment.
 - `npx cdk deploy`: Deploys the CDK stack to AWS.
 - `npx cdk destroy`: Deletes the deployed CDK stack and its resources.
-- `pulumi new aws-typescript --yes` Initializes a new Pulumi AWS project using TypeScript with default settings.
-- `pulumi preview` Previews and inspects the infrastructure configuration before deployment.
-- `pulumi up --yes` Deploys the Pulumi stack to AWS without prompting for confirmation.
 
 **AWS EC2 Launch**
 ```bash

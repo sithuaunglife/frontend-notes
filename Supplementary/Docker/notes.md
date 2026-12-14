@@ -1,7 +1,9 @@
 # Docker
 
 ## Facts
+- Docker builds application images and runs them as containers.
 - Docker Compose is a tool to run multiple containers together.
+- Docker Compose creates and manages networks that allow containers in the same application to communicate with each other.
 - Docker Compose does not auto rebuild production builds, it only runs dev servers with volume-mounted code that hot reloads.
 - Hot reload means a development server watches source files and updates the app instantly without rebuilding.
 - Volumes sync files into the container, hot reload is done by the dev server.
@@ -64,6 +66,6 @@ docker buildx build \
 - common in Coolify workflows
 
 ## Tools
-- Notes
+- Podman: A container engine similar to Docker that builds, runs, and manages container images and containers.
 
 
