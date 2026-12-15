@@ -32,7 +32,7 @@ source ~/.bashrc
 - ```nvm use 20``` This command switches your current terminal to use Node.js version 20.
 
 
-### pnpm
+### Pnpm
 
 **Production server**
 ```bash
@@ -55,6 +55,11 @@ winget upgrade --all
 - Updates all applications managed by `winget`.
 - Does **not** update Windows itself.
 - Use `winget upgrade` first to see which applications have updates available.
+
+
+### Bun
+
+- `bun create elysia task-api` creates a new ElysiaJS project named `task-api` using Bun.
 
 ## Tools
 - Notes
