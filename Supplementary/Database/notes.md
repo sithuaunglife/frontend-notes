@@ -125,13 +125,16 @@
 - Description
 
 ## Terminal Commands
-### Terminal tool name 1
+### CURL
 
-**Heading 1**
+**Seeding the Production Database**
 ```bash
- <!-- code here -->
+curl -X POST http://api.example.shop/seed
 ```
-- Description
+- Avoid exposing a public seed endpoint in production because attackers could trigger it and modify your database.
+- Seeds initial categories, brands, products, and admin credentials.
+- Use HTTPS instead of HTTP to encrypt communication.
+- `-k` skips SSL certificate verification. Avoid using it in production.
 
 
 **Heading 2**

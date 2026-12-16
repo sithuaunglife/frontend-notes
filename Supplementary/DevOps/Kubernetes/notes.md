@@ -23,7 +23,9 @@
 - `kind: ServiceAccount` Creates an identity for an application or process running inside a Kubernetes cluster to interact with the Kubernetes API using assigned permissions. 
 - HPA (Horizontal Pod Autoscaler): Automatically scales the number of Pod replicas based on resource usage, such as CPU and memory, if configured.
 - `minReplicas: 2`: Sets the minimum number of Pod replicas. `maxReplicas: 6`: Sets the maximum number of Pod replicas.
+- `desiredCapacity: 2`: Specifies the desired number of instances to run in an Auto Scaling Group.
 - Kubernetes Cluster Autoscaler: Automatically scales the number of cluster nodes by adding or removing nodes based on resource requirements, if configured.
+- In Kubernetes, if you don't have the correct permissions, you cannot perform the restricted actions.
 
 ## Syntax
 **YAML configuration to run a Pod**
@@ -51,11 +53,14 @@ kubectl run nginx \
 - `kubectl config use-context kind-<name>` Switches the active Kubernetes cluster to another Kind cluster.
 - `kubectl get nodes` Lists all nodes in the active Kubernetes cluster.
 - `kubectl get pods`: Lists all pods in the active Kubernetes cluster.
+- `kubectl get pods -w`: Watches Pods and continuously displays updates when their status changes.
 - `kubectl apply -f nginx-pod.yaml`: Runs the Pod using the configuration file. `-f` means file. You need a YAML configuration file to run this command.
 - `kubectl run task-api --image=task-api:1.0.0 --port=3000`: Runs a Pod without needing a YAML configuration file.
 - `kind load docker-image <IMAGE_NAME>:<TAG> --name <CLUSTER_NAME>`: Loads a local Docker image into the specified Kind cluster. You don't need to include `kind-` in the cluster name.
 - `kubectl run task-api --image=task-api:1.0.0 --port=3000 --dry-run=client -o yaml > pod.yaml`: Generates the Pod configuration file and saves it as pod.yaml without actually running the Pod.
 - `kubectl delete pod <name>`: Deletes the specified Pod from the cluster.
+- `kubectl get hpa` Lists all Horizontal Pod Autoscalers (HPA) in the Kubernetes cluster.
+- `kubectl get svc shop-app-service api-app-service shop-dashboard-service` Displays the specified Kubernetes Services to verify that AWS Load Balancers have been assigned hostnames.
 
 **Heading 2**
 ```bash
@@ -84,4 +89,5 @@ kubectl run nginx \
 - Amazon EKS (Elastic Kubernetes Service): A managed Kubernetes service on AWS. AWS manages the control plane.
 - Google Kubernetes Engine (GKE): A managed Kubernetes service on Google Cloud. Google manages the control plane.
 - Azure Kubernetes Service (AKS): A managed Kubernetes service on Microsoft Azure. Azure manages the control plane.
+- Prometheus: An open-source monitoring and alerting system that collects and stores metrics to monitor the health and performance of applications and infrastructure.
 

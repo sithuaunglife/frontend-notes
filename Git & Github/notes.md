@@ -28,6 +28,8 @@
 - When creating a GitHub repository: Without a `README.md`, `.gitignore`, or license, GitHub creates an empty repository. Your local Git repository can connect to it and push normally. With a `README.md`, `.gitignore`, or license, GitHub creates an initial commit. This means the GitHub repository already has its own Git history, while your local repository starts with a different history. They are considered unrelated histories, so you'll need to merge them (e.g., using `git pull --allow-unrelated-histories`) or recreate the GitHub repository as empty before pushing.
 - A `.gitignore` file placed at the root of the Git repository applies recursively to all subfolders.
 - Git `user.name` and GitHub username are completely separate. They can be different names.
+- GitHub Actions (deploy.yml): Allows you to configure an automated CI/CD pipeline to test, build, and deploy your application.
+- GitHub Secrets: Stores credentials securely, such as AWS Access Key ID and Secret Access Key, for GitHub Actions to use.
 
 ## Syntax
 **Repository Root**

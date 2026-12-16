@@ -28,14 +28,19 @@ export const bucketId = bucket.id;
 
 - `pulumi new aws-typescript --yes` Initializes a new Pulumi AWS project using TypeScript with default settings.
 - `pulumi preview` Previews and inspects the infrastructure configuration before deployment.
-- `pulumi up --yes` Deploys the Pulumi stack to AWS without prompting for confirmation.
+- `pulumi up --yes` Deploys or updates the Pulumi stack on AWS without prompting for confirmation.
 
 
-**Heading 2**
+**Feeding Load Balancer Hostnames into Pulumi Config**
 ```bash
- <!-- code here -->
+pulumi config set shopElbHost $(kubectl get svc shop-app-service -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+pulumi config set apiElbHost $(kubectl get svc api-app-service -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
+pulumi config set dashboardElbHost $(kubectl get svc shop-dashboard-service -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')
 ```
-- Description
+- `kubectl get svc`: Retrieves the specified Kubernetes Service.
+- `-o jsonpath=...`: Extracts the AWS Load Balancer hostname from the Service output.
+- `pulumi config set`: Saves the retrieved hostname as a Pulumi configuration value.
+- Retrieves the AWS Load Balancer hostnames from Kubernetes Services and stores them in Pulumi configuration for later use.
 
 
 ### Terminal tool name 2

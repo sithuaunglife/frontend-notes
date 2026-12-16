@@ -126,6 +126,94 @@ aws cloudformation deploy \
 - You can check the deployment status and created resources in the AWS Management Console under CloudFormation → Stacks.
 
 
+**AWS ECR Docker Login**
+```bash
+aws ecr get-login-password --region ap-southeast-2 | \
+  docker login --username AWS --password-stdin 542601847638.dkr.ecr.ap-southeast-2.amazonaws.com
+```
+- `aws ecr get-login-password`: Gets an authentication token from AWS ECR.
+- `--region ap-southeast-2`: Specifies the AWS region.
+- `docker login`: Logs in to the Docker registry.
+- `--username AWS`: Uses AWS as the username.
+- `--password-stdin`: Passes the password through standard input.
+- `542601847638.dkr.ecr.ap-southeast-2.amazonaws.com`: Your AWS ECR registry URL.
+- Authenticates Docker with your AWS ECR registry so you can push and pull container images.
+
+
+**AWS ECR Create Repositories**
+```bash
+aws ecr create-repository --repository-name example-shop-api --region ap-southeast-2 || true
+aws ecr create-repository --repository-name example-shop-app --region ap-southeast-2 || true
+aws ecr create-repository --repository-name example-shop-dashboard --region ap-southeast-2 || true
+```
+- `aws ecr create-repository`: Creates a new ECR repository. You only need to run this command once when setting up a new repository.
+- `--repository-name`: Specifies the repository name.
+- `--region`: Specifies the AWS region.
+- `|| true`: Prevents the command from stopping if repository creation fails. For example, if the repository already exists.
+
+
+**AWS – Building and Pushing Docker Images to ECR**
+```bash
+docker buildx build --platform linux/amd64 --target prod \
+  -t 542601847638.dkr.ecr.ap-southeast-2.amazonaws.com/example-shop-api:latest \
+  ./services/api-app --push
+```
+- `docker buildx build`: Builds a Docker image using Buildx.
+- `--platform linux/amd64`: Specifies the target CPU architecture.
+- `--target prod`: Builds the prod stage from the Dockerfile.
+- `-t`: Assigns a name and tag to the image. It also specifies the registry where the image will be pushed.
+- `./services/api-app`: Specifies the build context directory.
+- `--push`: Pushes the built image directly to AWS ECR repository.
+- `-t username/my-api:latest` → Docker Hub (default registry).
+- `-t 542601847638.dkr.ecr.ap-southeast-2.amazonaws.com/my-api:latest` → AWS ECR (AWS ECR registry).
+- Builds a production Docker image for the API and pushes it directly to AWS ECR.
+
+
+**Switching to Another EKS Cluster**
+```bash
+aws eks update-kubeconfig --region ap-southeast-2 --name shop-eks-cluster kubectl get nodes
+```
+- Updates your kubeconfig and switches to another EKS cluster.
+- `kubectl get nodes`: Lists the nodes in the connected EKS cluster.
+
+
+**Create the Database Secret in Kubernetes**
+```bash
+DATABASE_URL=$(pulumi stack output databaseUrl --show-secrets)
+
+kubectl create secret generic postgres-secret \
+  --from-literal=POSTGRES_DB=shop \
+  --from-literal=POSTGRES_USER=shop \
+  --from-literal=POSTGRES_PASSWORD="asdffdsa" \
+  --from-literal=DATABASE_URL="$DATABASE_URL" \
+  --dry-run=client -o yaml | kubectl apply -f -
+```
+- `DATABASE_URL=$(pulumi stack output databaseUrl --show-secrets)`: Retrieves the database URL from Pulumi stack outputs and stores it in a variable.
+- `kubectl create secret generic postgres-secret`: Creates a Kubernetes Secret named postgres-secret.
+- `--from-literal`: Adds key-value pairs to the Secret.
+- `--dry-run=client`: Generates the Secret configuration without creating it immediately.
+- `-o yaml`: Outputs the Secret configuration in YAML format.
+- `| kubectl apply -f -`: Pipes the generated YAML into kubectl apply to create or update the Secret in Kubernetes.
+- Retrieves the database URL and creates or updates a Kubernetes Secret containing the database credentials and connection URL.
+
+
+**Install Kubernetes Metrics Server (Prerequisite for HPA)**
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+# Verify metrics collection (wait ~30 seconds for initial collection):
+kubectl top nodes
+kubectl top pods
+```
+- `kubectl apply -f`: Installs Metrics Server using the YAML configuration from the URL.
+- `kubectl top nodes`: Displays resource usage (CPU and memory) of Kubernetes nodes.
+- `kubectl top pods`: Displays resource usage (CPU and memory) of Kubernetes Pods.
+- Installs Metrics Server to collect resource usage metrics, which are required for HPA to scale Pods based on CPU or memory usage.
+
+
+- `kubectl apply -k k8s/eks` Deploys all application workloads and auto-scalers using Kustomize.
+- `kubectl apply -f k8s/eks/cluster-autoscaler.yaml` Deploys Cluster Autoscaler to automatically scale EC2 worker nodes. Use this command if you need automatic node scaling.
+
 ### Terminal tool name 2
 
 **Heading 1**

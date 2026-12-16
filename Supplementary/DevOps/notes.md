@@ -107,6 +107,7 @@
  - Container orchestration
  - Manage containerized applications across clusters of machines, including scaling, scheduling, service discovery, and recovery.
 - Cloud-Based Development: Some companies use cloud development environments instead of local machines to provide shared, consistent development environments for their teams.
+- CI/CD pipelines can often encounter issues during deployment.
 
 ## Syntax
 **Heading 1**
