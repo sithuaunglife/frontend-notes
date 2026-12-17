@@ -26,25 +26,45 @@
 - `desiredCapacity: 2`: Specifies the desired number of instances to run in an Auto Scaling Group.
 - Kubernetes Cluster Autoscaler: Automatically scales the number of cluster nodes by adding or removing nodes based on resource requirements, if configured.
 - In Kubernetes, if you don't have the correct permissions, you cannot perform the restricted actions.
+- Cluster and Pod are different concepts: A Cluster is the entire Kubernetes environment, while a Pod is the smallest deployable unit running inside a Cluster.
 
 ## Syntax
-**YAML configuration to run a Pod**
-```yaml 
-kubectl run nginx \
-  --image=nginx:latest \
-  --port=80 \
-  --dry-run=client \
-  -o yaml > nginx-prod.yaml
+**YAML configuration to run Replicas**
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: task-api
+  name: task-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: task-api
+  template:
+    metadata:
+      labels:
+        app: task-api
+    spec:
+      containers:
+      - image: task-api:1.0.0
+        name: task-api
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3000
 ```
-- `--dry-run=client`: Generates the YAML configuration without actually creating the Pod.
-- `-o yaml > nginx-prod.yaml`: Outputs the YAML configuration and saves it to `nginx-prod.yaml`.
-- `--dry-run=client \` `-o yaml > nginx-prod.yaml` Both are optional and not required to run the image.
+- `apiVersion: apps/v1` — Changed from v1 because Deployment belongs to the apps API group.
+- `kind: Deployment` — Changed from Pod to Deployment to manage multiple Pod replicas and maintain the desired number of running Pods.
+- `spec.selector` — Added to tell the Deployment which Pods it manages by matching their labels.
+- `spec.template` — Added to define the Pod template that the Deployment uses to create and manage replicas.
 
 ## Terminal Commands
 ### PowerShell
 
 - `winget install Kubernetes.kind` Installs Kind on Windows using WinGet.
 - `winget install Kubernetes.kubectl` Installs kubectl on Windows using WinGet to communicate with and manage Kubernetes clusters.
+- `kubectl version --client` Check the installed kubectl client version.
 - `kind create cluster --name <name>` Creates a local Kind Kubernetes cluster with the specified name.
 - `kind get clusters` Lists all existing Kind clusters.
 - `kind delete cluster --name <name>` Deletes the existing Kind cluster with the specified name.
@@ -61,12 +81,20 @@ kubectl run nginx \
 - `kubectl delete pod <name>`: Deletes the specified Pod from the cluster.
 - `kubectl get hpa` Lists all Horizontal Pod Autoscalers (HPA) in the Kubernetes cluster.
 - `kubectl get svc shop-app-service api-app-service shop-dashboard-service` Displays the specified Kubernetes Services to verify that AWS Load Balancers have been assigned hostnames.
+- `kubectl port-forward pod/test-api 3000:80` Forward a local port to a port inside a Kubernetes Pod.
+- `kubectl delete deployment <deployment-name>` Deletes the Deployment and all Pods managed by it.
 
-**Heading 2**
-```bash
- <!-- code here -->
+**YAML configuration to run a Pod**
+```yaml 
+kubectl run nginx \
+  --image=nginx:latest \
+  --port=80 \
+  --dry-run=client \
+  -o yaml > nginx-pod.yaml
 ```
-- Description
+- `--dry-run=client`: Generates the YAML configuration without actually creating the Pod.
+- `-o yaml > nginx-pod.yaml`: Outputs the YAML configuration and saves it to `nginx-prod.yaml`.
+- `--dry-run=client \` `-o yaml > nginx-prod.yaml` Both are optional and not required to run the image.
 
 
 ### Terminal tool name 2
