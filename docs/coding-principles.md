@@ -56,6 +56,24 @@
 - When a link or website is broken, check the Network tab in DevTools first → 2. Test the same link in another browser → 3. If one browser works and another doesn't, investigate cache, DNS, cookies, extensions, and browser-specific settings → 4. Don't assume the deployment is broken just because the website doesn't work in one browser → 5. Follow the evidence and test hypotheses until you find the actual cause.
 - It is better to use lightweight tools like Vite for prototypes and hackathons rather than production-grade frameworks like Next.js.
 - Choose the right tools for the situation instead of overengineering with unnecessarily complex technologies.
+- Customers care more about the software's value, functionality, reliability, and user experience than how the code is written. In the AI era, delivering working, trustworthy software matters even more.
+- Your software should offer unique value or capabilities that distinguish it from competitors and give customers a reason to choose it.
+- Build software that customers rely on because it becomes an essential part of their daily operations and workflow.
+- Reduce the amount of data users need to enter manually. Automate data collection and processing wherever possible to improve the user experience.
+- Continuously research and observe your daily users and customers to understand their needs, behaviors, pain points, and expectations.
+- Software should handle background operations seamlessly without interrupting users, allowing them to focus on their tasks while the system processes everything and delivers the expected results.
+- Customer trust matters more than code complexity. Build software that is reliable, secure, transparent, and consistently delivers on its promises.
+- Customers don't read or evaluate your source code. They judge your software by its functionality, reliability, user experience, and the value it delivers.
+- The UI is often the customer's first impression of your software. Make it intuitive, visually appealing, and easy to use.
+- Don't simply copy another company's visual identity. Develop a unique brand image that reflects your software's identity and values.
+- Software should handle repetitive manual tasks automatically while communicating clearly with users. Reduce their workload, provide meaningful feedback, and build trust through a seamless experience that makes customers love using your software.
+- Software development will become cheaper and more accessible as AI automates more of the development process, increasing competition and making unique value, customer trust, and user experience more important.
+- Traditional jobs will continue to need software developers because businesses still require people to understand problems, make technical decisions, maintain systems, and take responsibility for software.
+- Software developers should research the businesses they work with to understand their operations, workflows, challenges, and needs so they can build software that solves real business problems.
+- Don't blindly follow social media opinions claiming AI will take over software development. Evaluate people based on their practical experience, actual work, and ability to deliver results rather than empty claims.
+- The best software minimizes human intervention by automating repetitive tasks, handling complex workflows, and requiring human input only when necessary.
+- Self-hosting can cost more than managed services because you are responsible for infrastructure, maintenance, monitoring, security, backups, and operational overhead.
+- Software developers should strengthen their product thinking skills as AI increasingly automates coding tasks. Understanding customer needs, business problems, product value, and user experience becomes increasingly important.
 
 ## Syntax
 **Next.js folder structure**

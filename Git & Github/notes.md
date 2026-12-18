@@ -64,7 +64,7 @@ repository-name/
 - ```history``` show what you typed.
 - ```rm``` remove things,you cannot remove all folder with this one.
 - ```rm *``` remove all file.
-- ```rm -r``` remove folder.
+- ```rm -r``` remove folder. In PowerShell, `-r` is equivalent to `-rf` in Bash for recursive folder removal, but without the force behavior.
 - ```cp``` copy. Example: cp index.html aa.html
 - ```cp -r``` copy folder. Use it only to copy folder.
 - ```mv``` move file. Also use in rename. Example: mv notes.md docs/react-notes.md
