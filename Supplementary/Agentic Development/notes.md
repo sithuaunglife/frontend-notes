@@ -74,6 +74,7 @@
 - You can let an AI coding agent inspect other people's public GitHub repositories and prompt it to clone the repository to your local machine.
 - You can prompt an AI coding agent to create a new Git branch.
 - Avoid switching branches while an AI coding agent is actively working on the repository.
+- LLM-as-a-Judge: Use another AI model to independently evaluate AI-generated documentation. "Read README.md, AGENTS.md, ARCHITECTURE.md, docs/PRODUCT.md, and docs/DEVELOPMENT.md. Review each file line by line against the actual project. Identify inaccuracies, inconsistencies, unnecessary content, missing information, and areas for improvement. Be critical and verify claims against the source code rather than trusting AI-generated assumptions. Do not modify any files." This allows a second AI model to act as an independent reviewer, checking the first model's work against the actual project rather than simply trusting its output.
 
 ## Syntax
 **AGENTS.md Hierarchy**

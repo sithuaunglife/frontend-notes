@@ -69,7 +69,8 @@
 - Description
 
 ## Tools
-- Notes
+- Claude performs well in Burmese language tasks, particularly Burmese writing, translation, and natural-language expression.
+- Gemini performs well in Burmese language tasks, particularly writing, translation, and summarization.
 
 ## My Confusion & Understanding
 

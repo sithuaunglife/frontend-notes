@@ -32,6 +32,8 @@
 - Mozilla created Firefox, and Mozilla also created MDN to provide documentation and learning resources for web developers.
 - Mozilla existed before Google Chrome. Firefox was released in 2004, while Google Chrome was first released in 2008.
 - Decimal (Base 10): Uses digits 0–9. Binary (Base 2): Uses digits 0 and 1 only. Octal (Base 8): Uses digits 0–7 only. Octal does not use the digits 8 and 9 because it is a base-8 number system. Hexadecimal (Base 16): Uses digits 0–9 and letters A–F (representing values 10–15). These are the four common number systems used in computing.
+- Content Writing: Creating educational content to explain concepts, share knowledge, and help others learn.
+- Ending meetings quickly is important because unnecessarily long meetings make people bored. Discuss only what is necessary, address what needs to be done, and end the meeting as soon as possible. Making every meeting long is bad, and looking busy is not the same as being productive.
 
 ## Terminal Commands
 ### Windows PowerShell
