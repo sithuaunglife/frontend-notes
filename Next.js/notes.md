@@ -41,6 +41,9 @@
 - Next.js image optimization sometimes fails when fetching images from MinIO. Use `unoptimized` to load the image directly from the source URL.
 - If all dynamic `[id]` routes suddenly return 404 after code changes, restart the Next.js dev server first, as the issue may be caused by stale route caching rather than broken code.
 - Next.js Build with Bun. `bun run build` executes the `build` script in `package.json` (e.g. `next build`). `bun build` uses Bun's bundler directly and requires an entry file. For Next.js projects, use `bun run build` instead of `bun build`.
+- You can use URL query parameters to control frontend functionality, such as filtering, searching, and sorting, based on parameters defined or supported by the backend.
+- `<Suspense>` is used to display fallback UI while asynchronous components or data are loading, such as a table skeleton.
+- When encountering persistent Next.js build or development issues, try deleting the `.next` cache folder and restarting the development server. If dependency-related issues persist, reinstall `node_modules`.
 
 ## Syntax
 **Route Groups – ()**

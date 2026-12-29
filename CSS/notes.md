@@ -26,6 +26,7 @@
 - When the current row doesn't have enough available columns for the next item, Grid moves that item to the next row.
 - You can't use `inline-block` and `flex` together on the same element because they both set the display property.
 - Use `inline-flex` when you want an inline element that also acts as a flex container.
+- You can control and calculate layouts using either CSS or JavaScript, but CSS should handle most layout responsibilities, while JavaScript handles dynamic layout behavior when necessary.
 
 ## Syntax
 **Media Queries**

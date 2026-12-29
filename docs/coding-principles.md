@@ -74,6 +74,12 @@
 - The best software minimizes human intervention by automating repetitive tasks, handling complex workflows, and requiring human input only when necessary.
 - Self-hosting can cost more than managed services because you are responsible for infrastructure, maintenance, monitoring, security, backups, and operational overhead.
 - Software developers should strengthen their product thinking skills as AI increasingly automates coding tasks. Understanding customer needs, business problems, product value, and user experience becomes increasingly important.
+- Every company has its own coding standards, naming conventions, documentation practices, and preferred ways of writing and organizing code.
+- Unlike frontend, where filtering can be easily implemented through UI components, backend requires writing the actual filtering logic and database queries.
+- Sometimes design and code requirements conflict, so designers and developers need to work together to find a suitable solution.
+- Clearly communicate your work through meaningful Git commit messages, GitHub issues, and detailed work descriptions. Documenting your contributions makes your work visible, helps others understand your impact, and supports career growth and promotion.
+- Backend: Focuses on business logic, data processing, validation, and managing data.
+- Frontend: Focuses on presenting data, handling user interactions, and providing a good user experience.
 
 ## Syntax
 **Next.js folder structure**
@@ -197,10 +203,12 @@ src/
 - If components don’t talk to an API, no need to use create/detail/edit/index structure. Just put normal components under feature/components.
 - Use Noun + Verb + UI type naming (e.g., CustomerCreateForm.tsx) for feature-specific components.
 - services files (e.g, authService.ts) are written in camelCase.
+- The services folder handles API communication, such as fetching, creating, updating, and deleting data from the backend.
 - types files (e.g, UserTypes.ts) are written in PascalCase since they define interfaces or types.
 - hooks files (e.g, useCustomerCreate.ts) need to use ```use``` since they define custom React hooks. stores files also use ```use``` too since they are implemented as hook-based stores (e.g., with Zustand).
 - Use plural nouns for route paths (e.g., /customers) to represent resource collections and keep routing consistent.
 - MV = Model + View (data layer and UI layer), while VM = ViewModel, which acts as the logic layer connecting data to the UI (often implemented as hooks in React).
+- Business and reusable UI logic can be separated into custom hooks, while components focus on rendering and presenting the UI.
 
 
 **Vite SPA folder structure**

@@ -10,6 +10,7 @@
 - ```JSON.stringify()``` converts JavaScript value (object or array) into a JSON (text/string).
 - If I want to work with the data, I use ```JSON.parse()``` to convert the JSON string into a JavaScript object. If I want to send data to the backend, I use ```JSON.stringify()``` to convert the JavaScript object into a JSON string.
 - You can use DOM manipulation with JSON data.
+- Photos are binary files, so they cannot be directly represented as ordinary JSON data. They are typically uploaded using `multipart/form-data` or transmitted separately.
 
 ## Syntax
 **Heading 1**

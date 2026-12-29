@@ -108,7 +108,7 @@
 - Indexing = Improves data retrieval speed by allowing the database to find records more efficiently, especially in large tables containing millions of rows.
 - Indexes make data retrieval faster, but they can slow down `INSERT`, `UPDATE`, and `DELETE` operations because the database must maintain the indexes.
 - `VIEW`: Similar to caching because it simplifies data access, but it doesn't store query results.
-
+- If a database operation fails during a transaction, the database can roll back the transaction to undo the changes.
 
 ## Syntax
 **Heading 1**

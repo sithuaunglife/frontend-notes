@@ -197,6 +197,7 @@
 - `.innerText` Comes from the DOM API. Used to get or change the visible text inside an element.
 - `document.createElement(" ");` Creates a new HTML element, such as `<p>` or `<div>`. The element is created in JavaScript but is not added to the page yet.
 - `document.body.append();` Appends an element to the `<body>` of the document.
+- `debounce` delays function execution until a specified period has passed without the function being called again.
 
 ## Syntax
 **Part of Statement**
@@ -986,3 +987,4 @@ curl "https://fakestoreapi.com/products/1"
 
 ## Tools
 - W3Schools is good for learning JavaScript basics. For a deeper understanding of JavaScript, use MDN.
+- UUID is a JavaScript library used to generate universally unique identifiers (UUIDs), commonly used for identifying records, objects, and resources.

@@ -34,6 +34,13 @@
 - Decimal (Base 10): Uses digits 0–9. Binary (Base 2): Uses digits 0 and 1 only. Octal (Base 8): Uses digits 0–7 only. Octal does not use the digits 8 and 9 because it is a base-8 number system. Hexadecimal (Base 16): Uses digits 0–9 and letters A–F (representing values 10–15). These are the four common number systems used in computing.
 - Content Writing: Creating educational content to explain concepts, share knowledge, and help others learn.
 - Ending meetings quickly is important because unnecessarily long meetings make people bored. Discuss only what is necessary, address what needs to be done, and end the meeting as soon as possible. Making every meeting long is bad, and looking busy is not the same as being productive.
+- A studio focuses on collaboration, creative work, and delivering services through a team, while a startup focuses on building scalable products, growing the business, and expanding its market presence.
+- A studio is suitable for professionals who enjoy collaborating with other specialists, building as a team, and delivering solutions to clients, while a startup focuses on building, scaling, and growing a business through a more structured corporate approach.
+- A boutique studio is a small, specialized business that focuses on delivering high-quality, tailored solutions through a close-knit team or independent professional collaborations.
+- Designers need to research existing products and their competitors before creating a design.
+- MVVM (Model–View–ViewModel) is an architectural pattern that can be used in frontend or backend application development.
+- Business layer focuses on business goals and strategy, product layer focuses on product requirements and user experience, while development layer focuses on implementing and delivering the product.
+- TikTok is a useful platform for business analysis, brand awareness, personal branding, project showcases, and knowledge sharing because short-form videos can reach large local audiences quickly, especially in Myanmar, where TikTok has strong engagement.
 
 ## Terminal Commands
 ### Windows PowerShell

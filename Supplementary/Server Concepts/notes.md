@@ -53,6 +53,9 @@
 - Cloudflare Workers = a serverless platform for running backend code without managing servers.
 - SSH (Secure Shell) supports SSH key authentication. It allows you to securely connect to a remote server without entering your account password every time.
 - When connecting to a remote server through VS Code Remote SSH, VS Code uses the local SSH configuration and authentication system. I don't need to manually run chmod if my SSH key already has the correct permissions.
+- You can use the browser's Network tab in Developer Tools to inspect network requests, API calls, and fetched responses.
+- SSR (Server-Side Rendering) and CSR (Client-Side Rendering) have different performance trade-offs. SSR can improve initial content visibility, while CSR can reduce server rendering overhead. Performance depends on the application, server, network, and rendering strategy.
+- Monolithic architecture organizes an application as a single, tightly integrated deployable unit, while microservices architecture divides an application into smaller, independently deployable services that communicate with each other.
 
 ## Syntax
 **Parts of the link**

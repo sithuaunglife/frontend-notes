@@ -84,6 +84,12 @@ React and Zustand store the current state value. If that value is an object or a
 - A custom hook is just a JavaScript function. Variables created inside the hook are in the local scope, so they cannot be accessed from outside unless they are returned.
 - React components `return` JSX for React to render.
 - For event props like `onClick` and `onSubmit`, you need to pass a function reference. That function can either be a helper function you define in the component, like `handleClick` or `handleSubmit`, or a function you get from somewhere else, such as a Zustand store, a custom hook, or a prop, and pass it directly.
+- A controlled component has its state managed by React, while an uncontrolled component manages its own state internally, usually through the DOM.
+- A controlled component uses `useState` to manage its value, while an uncontrolled component manages its value internally without using useState.
+- The Render Props pattern is a React pattern where a component receives a function as a prop and uses it to render UI.
+- A data table displays structured data in the frontend UI, often retrieved from the backend.
+- React Hook Form provides isLoading and other form states through formState to track form activity and loading status.
+- Hooks allow developers to reuse logic through built-in React hooks, custom hooks, and pre-built hooks from third-party libraries.
 
 ## Syntax
 **JSX → Under the Hood**
@@ -330,6 +336,7 @@ npm install dayjs
 
 ## Tools
 - unDraw is svg picture tool. It can customize color according to your web color.
+- RealFaviconGenerator is a tool that generates favicon files and HTML markup for different browsers and platforms.
 
 ## My Confusion & Understanding
 
