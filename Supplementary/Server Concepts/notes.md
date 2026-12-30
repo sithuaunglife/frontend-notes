@@ -56,6 +56,12 @@
 - You can use the browser's Network tab in Developer Tools to inspect network requests, API calls, and fetched responses.
 - SSR (Server-Side Rendering) and CSR (Client-Side Rendering) have different performance trade-offs. SSR can improve initial content visibility, while CSR can reduce server rendering overhead. Performance depends on the application, server, network, and rendering strategy.
 - Monolithic architecture organizes an application as a single, tightly integrated deployable unit, while microservices architecture divides an application into smaller, independently deployable services that communicate with each other.
+- Scaling means expanding a system to support more features, handle more users, or accommodate increased workloads.
+- Reliability refers to a system's ability to operate consistently without frequent failures or unexpected downtime.
+- Cron job — A time-based task scheduler commonly used in Unix/Linux systems to execute commands or scripts at scheduled intervals.
+- Laravel Task Scheduling — Laravel's built-in scheduling feature that lets you define scheduled tasks in your application.
+- MD5 converts a string into a fixed-length hexadecimal hash containing numbers and letters (`0–9`, `a–f`).
+- You can use PHP to generate random strings like `2#a5Nsd` for passwords.
 
 ## Syntax
 **Parts of the link**

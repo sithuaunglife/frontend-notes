@@ -108,6 +108,7 @@
  - Manage containerized applications across clusters of machines, including scaling, scheduling, service discovery, and recovery.
 - Cloud-Based Development: Some companies use cloud development environments instead of local machines to provide shared, consistent development environments for their teams.
 - CI/CD pipelines can often encounter issues during deployment.
+- Build time consumes server resources (CPU and memory), which can increase infrastructure costs, especially when builds run on paid cloud servers or CI/CD platforms.
 
 ## Syntax
 **Heading 1**

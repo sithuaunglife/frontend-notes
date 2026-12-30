@@ -34,6 +34,8 @@
 - You can use `[]` to indicate to TypeScript that this type is an array of `CategoryDetailType` objects. Use it when the data contains multiple items. Example: `categories: CategoryDetailType[];` ` categories: [{ id: 0, title: "All" }, { id: 1, title: "Bread" }, { id: 2, title: "Cake" }],`.
 - React Props Typing: If data is defined inside a component, it does not need a props type. When that data is passed to a child component as props, the child must define a props type to describe the data it receives. The parent simply passes the data; the child is responsible for typing the received props.
 - `.nullable()` tells Zod/TypeScript that the value can be null, making the inferred type `T | null`.
+- `interface` is commonly used for component props and object contracts.
+- `type` is commonly used for unions, utility types, and more complex type definitions.
 
 ## Syntax
 **Void**

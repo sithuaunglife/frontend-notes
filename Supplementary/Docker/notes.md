@@ -17,6 +17,7 @@
 - Platform differences: Docker images can be built for different CPU architectures (AMD64 and ARM64), either individually or together using multi-platform builds.
 - Before pushing an image to Docker Hub, GitHub Container Registry (GHCR), or AWS ECR, tag it with the target registry repository name.
 - Docker uses the Dockerfile in the current directory by default, even if other Dockerfiles exist in different directories.
+- Larger Docker images consume more storage and bandwidth, increasing costs when pushing, pulling, and distributing images, especially at scale.
 
 ## Syntax
 **Heading**

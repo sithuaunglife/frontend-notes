@@ -41,6 +41,7 @@
 - MVVM (Model–View–ViewModel) is an architectural pattern that can be used in frontend or backend application development.
 - Business layer focuses on business goals and strategy, product layer focuses on product requirements and user experience, while development layer focuses on implementing and delivering the product.
 - TikTok is a useful platform for business analysis, brand awareness, personal branding, project showcases, and knowledge sharing because short-form videos can reach large local audiences quickly, especially in Myanmar, where TikTok has strong engagement.
+- Some projects follow a milestone-based approach, where progress is divided into defined goals or deliverables.
 
 ## Terminal Commands
 ### Windows PowerShell

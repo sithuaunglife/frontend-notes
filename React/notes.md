@@ -90,6 +90,8 @@ React and Zustand store the current state value. If that value is an object or a
 - A data table displays structured data in the frontend UI, often retrieved from the backend.
 - React Hook Form provides isLoading and other form states through formState to track form activity and loading status.
 - Hooks allow developers to reuse logic through built-in React hooks, custom hooks, and pre-built hooks from third-party libraries.
+- Tools and AI-assisted workflows can help convert existing Next.js/React code into React Native-compatible code.
+- Expo provides a framework and development tools for building React Native applications.
 
 ## Syntax
 **JSX → Under the Hood**

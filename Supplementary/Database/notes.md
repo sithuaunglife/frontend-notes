@@ -169,3 +169,4 @@ curl -X POST http://api.example.shop/seed
 - phpMyAdmin: An open-source database administration tool for MySQL and MariaDB.
 - MySQL Workbench: An official graphical database design and administration tool developed by Oracle for MySQL.
 - TablePro: A free, open-source database management client that supports multiple SQL and NoSQL databases, including PostgreSQL, MySQL, SQLite, MongoDB, and Redis.
+- MinIO is an S3-compatible object storage system that supports self-hosting and storage buckets. Its original open-source Community Edition was free under AGPLv3, but is now discontinued as a maintained project.

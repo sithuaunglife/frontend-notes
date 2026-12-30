@@ -16,6 +16,7 @@
 - Postman can generate code snippets for API requests.
 - If someone runs the API on their own machine, they can use localhost (127.0.0.1). localhost only refers to the current computer. If you are using an API that runs on someone else’s server, you cannot use localhost. You must use the real server domain or IP address.
 - If Postman returns 200 OK but the response body is empty ([] or null), it means the request was successful and the server is functioning properly. There is simply no data available. It is not a backend or frontend error.
+- Some developers consider Postman old school and prefer newer, lightweight API tools like Scramble and Swagger, which provide API documentation and exploration.
 
 ## Syntax
 **Calling Variable**
@@ -63,7 +64,9 @@
 - Description
 
 ## Tools
-- Notes
+- Scramble — Automatically generates API documentation for Laravel applications, including an interactive API documentation interface.
+- Swagger — A collection of tools and specifications for describing, documenting, and interacting with APIs.
+- Postman — An API platform for sending requests, testing APIs, managing collections, and collaborating.
 
 ## My Confusion & Understanding
 

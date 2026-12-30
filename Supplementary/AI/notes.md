@@ -21,6 +21,8 @@
 - Context (Context Window) means the short-term memory limit of the model—the maximum total number of tokens (prompt + output response) it can process at one time.
 - Token is the basic unit of text that the AI reads and generates. It is not 1-to-1 with a word:Rough conversion: 1 token is 4 characters or 0.75 English words. Code conversion: Code takes more tokens due to special characters (1.5–2 tokens per word).
 - By connecting your frontend project to an AI backend API, you enable the software to execute complex, multi-step tasks autonomously. The client application handles user interaction and real-time UI updates, while the server-side agent runs loops, calls tools, and processes data. This transforms static web software into an active agent that can perform real actions on behalf of the user.
+- Some companies give developers 2–3 weeks to learn a new programming language before using AI to build a software product.
+- AI accelerates development even when developers are relatively unfamiliar with the programming language.
 
 ## Syntax
 **Heading 1**
