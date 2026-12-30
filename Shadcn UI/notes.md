@@ -24,6 +24,7 @@
  - These colors automatically adapt when switching between light and dark themes.
 - shadcn/ui provides semantic color tokens such as `background`, `foreground`, `muted`, `muted-foreground`, and `primary`, which can be used through Tailwind utility classes like `bg-background` and `text-foreground`.
 - In shadcn/ui, adding the `dark` class to the root element activates dark mode, applying the dark theme's CSS variable values.
+- You can create multiple switchable themes using shadcn's semantic color tokens, such as `foreground` and `muted-foreground`, and customize them by overriding CSS variables.
 
 ## Syntax
 **Shadcn using custom font**
